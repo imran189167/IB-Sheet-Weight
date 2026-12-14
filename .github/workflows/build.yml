@@ -1,0 +1,114 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Create Android project
+        run: |
+          mkdir -p app/src/main/assets app/src/main/java/com/imranbrothers/weight
+          mkdir -p app/src/main/res/drawable
+          echo 'MIIKFgIBAzCCCcAGCSqGSIb3DQEHAaCCCbEEggmtMIIJqTCCBcAGCSqGSIb3DQEHAaCCBbEEggWtMIIFqTCCBaUGCyqGSIb3DQEMCgECoIIFQDCCBTwwZgYJKoZIhvcNAQUNMFkwOAYJKoZIhvcNAQUMMCsEFPC2qq7pgGWN9OwsxKqonGML1ohyAgInEAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQE5il22M3uA684gtDYw1xkQSCBNAzX7+6JVyIm4Pwx7T34I/mhnFDQMA60hG8LlR4Mvc7+YKy941WLqvDs1bwgrcxFK9cZp27oILQypQj3C6Um4KIHqeZs4YphMGKVHclTVNm1xSEyXdoTHT74p+0RS5+UakomvrgFFzTvqSAxGRfSLkW4bb0oiyH/jwMLKD3pEcNTva4Ejuk4QNwxtETDWJ/sSebw+U94LgRwKoABLhKWPMDM8NHOnF+Zp+2RjQyyBOBKmgyjcrFdH0Q481CMqKZwWTtE69AivsmgpXZUaf5D5gKhxXbWGvNgqWmNFlmdZ/2TgHh6h/PjdeSDV2+AZtMCU7bGKfJT23UqUnqq+oT16WOCRn/iMMPuRnXZWgGJpADzFIFwdwQDOhkjwn2hCR8WKSSDs3QFeX65lexuGgS8amdE6VtAQZ7ge+Hm8ITbx/I7GdhcJuF66BCN7i52rJjnxRCykU2yWePEFHftTJuaPA7mx4wrLl4MArwhCwq7Je9cvl+c+PlthG8+M2GLq1RbJuoJthDZAmKcBlD6+WO+1Uak8DAMIkmEd26EHB5njSnKZRT389+yAJU5bSulI64PnP//v6UpCnwpA8wvOYG36zqfrDTqE3YFtjrK1C/avYVwl7VLhLQlLruH/9Eix/axYqFn2zgOTo4I28w2gKRxWVQ8X408vbJZrL5p92P5nvH9QQu7ehUPfThgAkKK0e8d3a+BDzjw71Rj4jbbzOg33lBkTQw1/lVd5hF77YQ7g0uQD+kLkXG4uj4ZEBHWBRVmFWddibTy/gByFJdNyt/wDYynXd9RVcmFootNq3EBJ3lj6vzIdCGLlrcpK7gHlntJv4gO5Ubs0vKHpDc/FWGKgEJp0gAUHw1XXL67xPSX7o4TKOYh+83qViY0lvDIE1sPvQpUV4v6YWKsewsK+xGdAZBPhs8TmiQ9wMgdL8kQjz/UgCTaGSL/zYX98YFxthJPxc4dmsZcNjzJo+SkhxmAbuP5VtqALyVklJibBpm5uJMyNyz3cm9frK5HU3kf49Y6OMda7PXXtByivssfM3Jdo32m006qdC813LpC3790SjLKCGg1g2eessBmOnKkErhG6SoE5uEVnZbWHwYddK9/AeYe+eqTdhtKODNAhOU1eSJsfmdwU6yX0WTF4fHgso9rpxgTXp631vPe9e0fpQUigX1ZItryXd/wL3Gp8a2Eq7kq//KFmlC0TyKfr8TTfqqYhB9IivUj12Ymg/0MMdzGJcJFOz0wUZjUNut10a9etKENYuqMcESyrZmyr6g0qallxRddpClOrkqf1mfLPSNgbVwgY2ggaDcQhCgFKeW5+7/LMf8M4u86i0W34P5YzgysANyxehpczb8fDDZfg/DLqmaaDQIHHXo8AI/cS3+N8cB78IdyD94ZCfygptqxUDjOKHPXyTFQdSksKuVCfRVIsO1K8WPIwAL2PtyQbe7PPq82CUjOzE4LccuXdGMOjHk0us6Gk7ijtPLG5AiezgR+B7bgqFxHnABQrOYxaySoxbj/Ou+uqrT4gpIwKOudpQuHc/Jqilhm6EyYU4+vOC5gjVKhboPTljtKjzU1zj6E+HFl54Xia/yPAWjTBB8TFG5EPeY9pTg2wo4iGuZn8qFYvRSrIQD7GjH3maXLHbZfQzZMTFSMC0GCSqGSIb3DQEJFDEgHh4AYQBuAGQAcgBvAGkAZABkAGUAYgB1AGcAawBlAHkwIQYJKoZIhvcNAQkVMRQEElRpbWUgMTc5NzIyNDg1NjMyMDCCA+EGCSqGSIb3DQEHBqCCA9IwggPOAgEAMIIDxwYJKoZIhvcNAQcBMGYGCSqGSIb3DQEFDTBZMDgGCSqGSIb3DQEFDDArBBRU/I5/PULXhKw9HCKnlHXPnB+FrAICJxACASAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEPIEEbhYByPRvkqqwewn7KmAggNQpcUpNZ96YZPKOSvXCEly3JuaC1T0ajf4v5dfTbcahAvRbpM3a3KG2r2yLJyBsxBruqWY0DlceMW3v7XDl1mSFg3l/mPQhZYthlujdhM1jMSrAH16GbPehk4hYJol3gw9JeaOeHSFK3FmQpXGIBvceSCEFaSGllsPMVsHKzACZqgY8tsYLJ6m5UZT/GdR9fWw4QuikeyzObkyGKbi3YBAxacdZ82qANAl087nCsxHoPFHOck77a6ZLI9FkeQvi//xap7FtiZhtrzgwj+K/7swjlvSxUjuNJsImYflMB9jhT9dtJPCkqatAkr3MtG13k8Iv/Q3AFrW+1zJ/3G/kCtJzWsSeEgguiGw5mp+DVQVw8j48zpQ4ku+CKrmQVB7eJEOgLNvbQ0Bl1220oARBgmpbDMJTB5TSWGDvDJnBuI1c31pEdev/uce9ctvFn8t0A+PHG+7fQ8EoHRDDehnKp62HiKNtjvH7WZqmnC8dIvyLxzqGKLTZbN1XaHQYs/oXTKmHT9Dh05MuoC86G/xys2vjMz+7EeGUceTrbrBkVVwdHZmyXLwRxH036Q3Tq+o66Ni34TxnLV+cUyk1KzjOc6wlCZtF4FMq85/svHxlQmNdu8a2oEIPZE/jCNTBJZVA4O9AonJufsX7CyiAW0ApjN+kTGTpZQ7F2E5UMBV1jDbeCNe+mi6i9dcHmOtg00iBbrhXxDq1gLUeaP7KZzEhOvYOQanIPU64DRaslsyKRJt9BvW7Zg1ppIcD/ptH5nPl50eEDZK850lnd4aTK6t4IiQY5MC6za7HkQU5nscOQPZDuJ0/7dJ6spFnxie4XEvsaoqbvz7iqRHXNW9itqZLiarETQFaFzQUJl46jzEscnh8grUTiB/7RIoxHzNu6MCPlrLndFxIPiebP20EIzVH1EsYxfSOCb6k8G53HN5v4vMy1iovOfq8rfH/tEkLNnB3xTvgM/KFHh6/0nS0Uo3dv8Lvvabodz3JB2XoSl5MzMh4ZmmG2TcgBzuPdvOB86x9OxBPToPeUWtmMo8bStAgKTVwrNv1ByYUo3iK0lUjTAyeUse1fovYh5qHJUblHuCp1BIppF6FD+JyFqtGG/25wfGdMiWVzYLh2nEFZnZP2aZGvgwTTAxMA0GCWCGSAFlAwQCAQUABCDAREJtawwDN01iJc7oruSEUidMRr1mg1t7La+t6Hi53QQUetLiuPZC/pXB3j6E0iiFc3hLGSICAicQ' | base64 -d > app/key.p12
+          echo 'iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAABgFBMVEUTJjPqx2302Yn75JUpNjj11Xbkt0/QqEz66qxqaEzSt2xSV0rapzb+9sT+8rbZs1h4dFRHSTi0pm/GmTeUhlNkWzavllI5RUSKiGnVxo1yZTg6QjmHektDTEV0eWdXUziom2qYkmyOdjfhvWSphzXswlzhrDfIvIjlzISrqIguPEDn26ikjEra1Km5tI3FrGa6kznEnUTOyaMgLjNbY1jawnmWmIFiXkF9gW+8olnlsDweMDiDbTP+4H3grkCbgTydkV29sXz/8JxkbGNcZ2Lc0JZ/cD+Af2KrfyYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgMA9WAAAAgHRSTlP/////////////////////////////////////////////////////////////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL3WN9oAABEfSURBVHja7VzpeuK4tvUgsCURsI0xnrEJY4CEjJWau7rPufe+/xNdTbYFKahQ7crwfd4/uoHuwFrSnrVlRWmkkUYaaaSRRhpppJFGGmmkkUYaaaSRRhpppJFGGmmkkUZqkGXXXK3MbveMSNekr83luyIwDLoEPsN/ZjKZD9/XFgw33W65AUSC4XtTImzKG7DC7wM1GILy9SODLzYgrf4XAN4qeJijQNPmeSI+uKnwz8VHiesghD66+O2RwPlCp2KaXdPh+p5WBCC3i1zVVCZTI7bfFnxH03VBgFBYMY0Bm4JBwBYc3mstBv+8TaS3fjsUhpmma1pFgJjvA+A6tEnTwDQvKR1fE8vPCbTbxviNKBJUCXwZP2Vw46eXBP+QhgRTc6wUadpCxt8zjE/9wVvA/1dL054SYB5oM+RBzdTZ/yI2oMDfITJ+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' | base64 -d > app/src/main/res/drawable/icon.png
+          cp index.html app/src/main/assets/
+          cat > settings.gradle <<'END'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          END
+          cat > app/build.gradle <<'END'
+          plugins { id 'com.android.application' version '8.5.2' }
+          android {
+              namespace 'com.imranbrothers.weight'
+              compileSdk 34
+              defaultConfig {
+                  applicationId 'com.imranbrothers.weight'
+                  minSdk 29
+                  targetSdk 34
+                  versionCode ${{ github.run_number }}
+                  versionName '2.2'
+              }
+              signingConfigs { debug { storeFile file('key.p12'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' } }
+          }
+          END
+          cat > app/src/main/AndroidManifest.xml <<'END'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application android:label="I&amp;B Weight Sheet" android:icon="@drawable/icon" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+              <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+            </application>
+          </manifest>
+          END
+          cat > app/src/main/java/com/imranbrothers/weight/MainActivity.java <<'END'
+          package com.imranbrothers.weight;
+
+          import android.app.Activity;
+          import android.content.ContentValues;
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+          import java.io.OutputStream;
+          import android.os.Bundle;
+          import android.webkit.JavascriptInterface;
+          import android.webkit.WebView;
+
+          public class MainActivity extends Activity {
+              @Override
+              protected void onCreate(Bundle state) {
+                  super.onCreate(state);
+                  getWindow().setStatusBarColor(0xFF132633);
+                  WebView web = new WebView(this);
+                  web.getSettings().setJavaScriptEnabled(true);
+                  web.getSettings().setDomStorageEnabled(true);
+                  web.addJavascriptInterface(this, "Android");
+                  web.loadUrl("file:///android_asset/index.html");
+                  setContentView(web);
+              }
+
+              @JavascriptInterface
+              public boolean savePng(String data, String name) {
+                  try {
+                      ContentValues v = new ContentValues();
+                      v.put(MediaStore.Images.Media.DISPLAY_NAME, name);
+                      v.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
+                      v.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/IB Weight Sheet");
+                      Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+                      try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+                          out.write(Base64.decode(data, Base64.DEFAULT));
+                      }
+                      return true;
+                  } catch (Exception e) {
+                      return false;
+                  }
+              }
+          
+              @JavascriptInterface
+              public void share(String text) {
+                  Intent i = new Intent(Intent.ACTION_SEND);
+                  i.setType("text/plain");
+                  i.putExtra(Intent.EXTRA_TEXT, text);
+                  startActivity(Intent.createChooser(i, "Share"));
+              }
+          }
+          END
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imran-brothers-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          
